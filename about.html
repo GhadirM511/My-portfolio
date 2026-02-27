@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghadir Al Otaibi | About Me</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3e2723; /* البني الأساسي */
+            --accent: #d2b48c;  /* الذهبي الباهت */
+            --bg: #fff8f0;      /* الخلفية الكريمية */
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--primary);
+            overflow-x: hidden;
+            perspective: 1200px;
+        }
+
+        /* --- المنيو العلوي البني الموحد (نفس الـ Index) --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            background: var(--primary); /* اللون البني المطلوب */
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 8%;
+        }
+        .nav-logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            text-decoration: none;
+            color: var(--accent);
+            letter-spacing: 2px;
+        }
+        .nav-links a {
+            margin-left: 30px;
+            text-decoration: none;
+            color: #ffffff; /* أبيض عشان يبرز فوق البني */
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* الاسم الخلفي العملاق لملء الفراغ */
+        .bg-name {
+            position: fixed;
+            top: 50%;
+            left: 5%;
+            transform: translateY(-50%);
+            font-size: 15vw;
+            font-weight: 800;
+            color: rgba(62, 39, 35, 0.03);
+            z-index: -1;
+            line-height: 0.8;
+            pointer-events: none;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            padding: 120px 8% 50px; /* مسافة تحت المنيو */
+            min-height: 100vh;
+            justify-content: center;
+        }
+
+        .header-section { margin-bottom: 40px; }
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            margin: 0;
+        }
+        .hero-title span { color: var(--accent); }
+
+        /* ستايل الكروت الـ 3D المعتمد */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card-3d {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(210, 180, 140, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            transition: 0.5s ease;
+            transform-style: preserve-3d;
+        }
+
+        .card-3d:hover {
+            transform: translateZ(20px) rotateX(5deg) rotateY(-5deg);
+            background: rgba(255, 255, 255, 0.8);
+            border-color: var(--accent);
+        }
+
+        .card-3d h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-top: 0;
+        }
+
+        .card-3d p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            font-weight: 400;
+            color: #5d4037;
+        }
+
+        /* حركة الانتقال (Instagram Style) */
+        .page-out {
+            transform: scale(0.9) rotateY(20deg);
+            opacity: 0;
+            transition: 0.7s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">GHADIR.</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="skills.html">Skills</a>
+                <a href="tech.html">Tech</a>
+                <a href="vision.html">Vision</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="bg-name">GHADIR<br>ALOTAIBI</div>
+
+    <div class="container" id="main-content">
+        <div class="header-section">
+            <h1 class="hero-title">ABOUT <span>ME</span></h1>
+            <p style="font-size: 1.1rem; font-weight: 500; color: var(--accent); letter-spacing: 5px; margin-top: 10px;">BEYOND THE CODE</p>
+        </div>
+
+        <div class="about-grid">
+            <div class="card-3d">
+                <h3>01. WHO I AM</h3>
+                <p>أنا غدير العتيبي، مطورة واجهات برمجية بشغف لا يحد. لا أرى الكود مجرد أسطر برمجية، بل هو أداة لبناء عوالم رقمية تتسم بالأناقة والدقة.</p>
+            </div>
+
+            <div class="card-3d" style="margin-top: 30px;">
+                <h3>02. PHILOSOPHY</h3>
+                <p>أؤمن بأن البساطة هي قمة الفخامة. فلسفتي في العمل تعتمد على "Minimalist Design"؛ حيث يكون لكل عنصر وظيفة وجمالية في آن واحد.</p>
+            </div>
+
+            <div class="card-3d">
+                <h3>03. TECH PASSION</h3>
+                <p>أستمتع بتطوير حلول مبتكرة واستخدام أحدث التقنيات مثل الـ 3D Web و Animations لكسر جمود المواقع التقليدية.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // تأثير الماوس 3D
+        document.querySelectorAll('.card-3d').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                card.style.transform = perspective(1000px) rotateY(${x * 20}deg) rotateX(${-y * 20}deg) translateZ(10px);
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = perspective(1000px) rotateY(0) rotateX(0) translateZ(0);
+            });
+        });
+
+        // حركة الانتقال
+        document.querySelectorAll('a').forEach(link => {
+            link.onclick = function(e) {
+                if (this.hostname === window.location.hostname) {
+                    e.preventDefault();
+                    const target = this.href;
+                    document.getElementById('main-content').classList.add('page-out');
+                    setTimeout(() => { window.location.href = target; }, 600);
+                }
+            };
+        });
+    </script>
+</body>
+</html>

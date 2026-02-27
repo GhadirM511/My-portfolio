@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghadir | My Skills</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8b5a2b; /* بني دافئ */
+            --accent: #d2b48c;  /* بني فاتح (تان) */
+            --text: #3e2723;
+            --bg: #fff8f0;      /* أبيض كريمي */
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(at 10% 10%, rgba(139, 90, 43, 0.05) 0px, transparent 50%),
+                radial-gradient(at 90% 90%, rgba(210, 180, 140, 0.05) 0px, transparent 50%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%;
+            margin-top: 100px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 50px;
+        }
+
+        .skills-list {
+            background: white;
+            padding: 40px;
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(139, 90, 43, 0.05);
+            text-align: left;
+            border: 1px solid rgba(139, 90, 43, 0.05);
+        }
+
+        .skill-item { margin-bottom: 30px; }
+        .skill-info { display: flex; justify-content: space-between; margin-bottom: 10px; font-weight: 600; color: var(--primary); }
+        
+        .progress-line { 
+            height: 12px; width: 100%; background: #f1f5f9; 
+            border-radius: 20px; position: relative; overflow: hidden; 
+        }
+
+        .progress-line span { 
+            height: 100%; width: 0; 
+            background: linear-gradient(90deg, var(--primary), var(--accent)); 
+            position: absolute; border-radius: 20px; 
+            transition: width 2s cubic-bezier(0.1, 0.42, 0.41, 1); 
+        }
+
+        .back-btn {
+            margin-top: 50px;
+            padding: 15px 35px;
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+        /* شريط التنقل العلوي الفخم */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(62, 39, 35, 0.8); /* بني شفاف */
+    backdrop-filter: blur(10px); /* تأثير زجاجي */
+    z-index: 1000;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(210, 180, 140, 0.2);
+}
+
+.nav-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.nav-logo {
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 1.5rem;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #fff8f0;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: 0.3s;
+    text-transform: uppercase;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+/* تأثير الدخول (تظهر الصفحة من اليمين لليسار) */
+.page-transition {
+    animation: slideIn 0.6s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%); /* تبدأ من أقصى اليمين */
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0); /* تستقر في مكانها */
+        opacity: 1;
+    }
+}
+
+/* تأثير الخروج (تختفي الصفحة لليسار) */
+.fade-out {
+    animation: slideOut 0.5s ease-in forwards;
+}
+
+@keyframes slideOut {
+    to {
+        transform: translateX(-100%); /* تروح لليسار وتختفي */
+        opacity: 0;
+    }
+}
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">GHADIR.</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Me</a>
+            <a href="skills.html">Skills</a>
+            <a href="tech.html">Tech</a>
+            <a href="vision.html">Vision</a>
+        </div>
+    </div>
+</nav>
+
+<div style="margin-top: 70px;"></div>
+    <div class="bg-gradient"></div>
+
+    <div class="container">
+        <h1>My Expertise 🛠️</h1>
+        
+        <div class="skills-list">
+            <div class="skill-item">
+                <div class="skill-info"><span>Frontend Architecture</span><span>95%</span></div>
+                <div class="progress-line" data-width="95%"><span></span></div>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-info"><span>UI/UX Design</span><span>90%</span></div>
+                <div class="progress-line" data-width="90%"><span></span></div>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-info"><span>JavaScript Logic</span><span>85%</span></div>
+                <div class="progress-line" data-width="85%"><span></span></div>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-info"><span>Problem Solving</span><span>92%</span></div>
+                <div class="progress-line" data-width="92%"><span></span></div>
+            </div>
+        </div>
+
+        <a href="index.html" class="back-btn">← Back Home</a>
+    </div>
+
+    <script>
+        window.onload = function() {
+            const lines = document.querySelectorAll('.progress-line span');
+            lines.forEach(line => {
+                line.style.width = line.parentElement.getAttribute('data-width');
+            });
+        };
+    </script>
+    <script>
+    // أول ما تفتح الصفحة، نعطيها كلاس الدخول
+    document.body.classList.add('page-transition');
+
+    // نراقب كل الروابط في المنيو
+    document.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', e => {
+            // نتأكد إن الرابط لصفحة داخل موقعنا مو لموقع خارجي
+            if (link.hostname === window.location.hostname) {
+                e.preventDefault(); // نوقف الانتقال السريع
+                const destination = link.href;
+
+                // نضيف كلاس الخروج (التأثير اللي طلبتيه)
+                document.body.classList.add('fade-out');
+
+                // بعد ما يخلص الأنيميشن (500ms)، ننتقل للصفحة
+                setTimeout(() => {
+                    window.location.href = destination;
+                }, 500);
+            }
+        });
+    });
+</script>
+</body>
+</html>

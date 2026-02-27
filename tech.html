@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghadir | Tech Stack</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8b5a2b;
+            --accent: #d2b48c;
+            --text: #3e2723;
+            --bg: #fff8f0;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            padding-bottom: 50px;
+        }
+
+        /* هيدر ناعم */
+        .tech-header {
+            padding: 80px 20px;
+            text-align: center;
+            background: linear-gradient(rgba(139, 90, 43, 0.05), transparent);
+        }
+
+        .tech-header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* كروت الأدوات التقنية */
+        .tech-card {
+            background: white;
+            padding: 40px;
+            border-radius: 35px;
+            text-align: center;
+            transition: 0.4s ease;
+            border: 1px solid rgba(139, 90, 43, 0.05);
+            box-shadow: 0 10px 30px rgba(139, 90, 43, 0.03);
+        }
+
+        .tech-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(139, 90, 43, 0.1);
+        }
+
+        .icon-box {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .tech-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.6rem;
+        }
+
+        .tech-card p {
+            font-size: 1rem;
+            color: #5d4037;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .back-home {
+            display: block;
+            width: fit-content;
+            margin: 50px auto;
+            padding: 15px 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-home:hover {
+            background: var(--text);
+            transform: scale(1.05);
+        }
+        /* نافذة الكمبيوتر التفاعلية */
+.terminal-window {
+    background: #2b1b17; /* بني داكن جداً يشبه شاشة البرمجة */
+    border-radius: 15px;
+    margin: 40px auto;
+    max-width: 800px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    overflow: hidden;
+    border: 1px solid var(--accent);
+}
+
+.terminal-header {
+    background: #3e2723;
+    padding: 10px 20px;
+    display: flex;
+    gap: 8px;
+}
+
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+.red { background: #8b5a2b; } /* أزرار بنية بدلاً من الألوان العادية */
+.yellow { background: var(--accent); }
+.green { background: #fff8f0; }
+
+.terminal-body {
+    padding: 25px;
+    color: var(--accent);
+    font-family: 'Courier New', Courier, monospace; /* خط الكمبيوتر */
+    font-size: 1.1rem;
+    line-height: 1.6;
+    min-height: 200px;
+    text-align: left;
+    direction: ltr; /* الكود دائماً يسار ليمين */
+}
+
+.cursor {
+    display: inline-block;
+    width: 10px;
+    height: 20px;
+    background: var(--accent);
+    animation: blink 0.8s infinite;
+    vertical-align: middle;
+}
+
+@keyframes blink { 
+    0%, 100% { opacity: 1; } 
+    50% { opacity: 0; } 
+}
+/* شريط التنقل العلوي الفخم */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(62, 39, 35, 0.8); /* بني شفاف */
+    backdrop-filter: blur(10px); /* تأثير زجاجي */
+    z-index: 1000;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(210, 180, 140, 0.2);
+}
+
+.nav-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.nav-logo {
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 1.5rem;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #fff8f0;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: 0.3s;
+    text-transform: uppercase;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+/* تأثير الدخول (تظهر الصفحة من اليمين لليسار) */
+.page-transition {
+    animation: slideIn 0.6s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%); /* تبدأ من أقصى اليمين */
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0); /* تستقر في مكانها */
+        opacity: 1;
+    }
+}
+
+/* تأثير الخروج (تختفي الصفحة لليسار) */
+.fade-out {
+    animation: slideOut 0.5s ease-in forwards;
+}
+
+@keyframes slideOut {
+    to {
+        transform: translateX(-100%); /* تروح لليسار وتختفي */
+        opacity: 0;
+    }
+}
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">GHADIR.</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+           <a href="about.html">About Me</a>
+            <a href="skills.html">Skills</a>
+            <a href="tech.html">Tech</a>
+            <a href="vision.html">Vision</a>
+        </div>
+    </div>
+</nav>
+
+<div style="margin-top: 70px;"></div>
+
+    <div class="tech-header">
+        <h1>My Tech Stack 💻</h1>
+        <div class="terminal-window">
+    <div class="terminal-header">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+    </div>
+    <div class="terminal-body">
+        <span id="typewriter"></span><span class="cursor"></span>
+    </div>
+</div>
+        <p style="font-size: 1.2rem; font-weight: 500;">الأدوات التي أستخدمها لبناء تجارب رقمية استثنائية</p>
+    </div>
+
+    <div class="container">
+        <div class="tech-card">
+            <span class="icon-box">🎨</span>
+            <h3>Frontend Magic</h3>
+            <p>أستخدم HTML5 و CSS3 لتحويل التصاميم الصامتة إلى واجهات حية وتفاعلية.</p>
+        </div>
+
+        <div class="tech-card">
+            <span class="icon-box">⚡</span>
+            <h3>JavaScript Logic</h3>
+            <p>بناء المنطق البرمجي والوظائف المعقدة التي تجعل الموقع ذكياً وسريعاً.</p>
+        </div>
+
+        <div class="tech-card">
+            <span class="icon-box">🛠️</span>
+            <h3>Dev Tools</h3>
+            <p>الإتقان في استخدام VS Code و Chrome DevTools لتصحيح الأخطاء وتحسين الأداء.</p>
+        </div>
+
+        <div class="tech-card">
+            <span class="icon-box">📱</span>
+            <h3>Responsive Design</h3>
+            <p>التأكد من أن الموقع يعمل بجمالية وسلاسة على كافة الشاشات، من الجوال إلى الحاسوب.</p>
+        </div>
+    </div>
+
+    <a href="index.html" class="back-home">← العودة للرئيسية</a>
+<script>
+    const text = `> Initializing Ghadir's System...
+> Loading Tech Stack...
+> HTML5/CSS3: Stable
+> JavaScript: Optimized
+> Creative Mode: ON
+> Status: Ready to Build the Future.`;
+
+    let i = 0;
+    const speed = 50; // سرعة الكتابة
+
+    function typeWriter() {
+        if (i < text.length) {
+            document.getElementById("typewriter").innerHTML += text.charAt(i) === '\n' ? '<br>' : text.charAt(i);
+            i++;
+            setTimeout(typeWriter, speed);
+        }
+    }
+
+    // يبدأ التأثير عند تحميل الصفحة
+    window.onload = function() {
+        typeWriter();
+    };
+</script>
+<script>
+    // أول ما تفتح الصفحة، نعطيها كلاس الدخول
+    document.body.classList.add('page-transition');
+
+    // نراقب كل الروابط في المنيو
+    document.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', e => {
+            // نتأكد إن الرابط لصفحة داخل موقعنا مو لموقع خارجي
+            if (link.hostname === window.location.hostname) {
+                e.preventDefault(); // نوقف الانتقال السريع
+                const destination = link.href;
+
+                // نضيف كلاس الخروج (التأثير اللي طلبتيه)
+                document.body.classList.add('fade-out');
+
+                // بعد ما يخلص الأنيميشن (500ms)، ننتقل للصفحة
+                setTimeout(() => {
+                    window.location.href = destination;
+                }, 500);
+            }
+        });
+    });
+</script>
+</body>
+</html>
